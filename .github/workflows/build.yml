@@ -22,11 +22,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-           - name: Corrigir erro
+       - name: Corrigir erro
         run: |
           find projeto -name "*.kt" -exec sed -i 's/UserServiceConnection/ServiceConnection/g' {} +
           for f in $(find projeto -name "MainActivity.kt"); do grep -q "import android.content.ServiceConnection" "$f" || sed -i '/^package /a import android.content.ServiceConnection' "$f"; done 
-          - name: Compilar APK
+    - name: Compilar APK
         run: |
           cd "$PROJETO_DIR"
           if [ -f gradlew ]; then
